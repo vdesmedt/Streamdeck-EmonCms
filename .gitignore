@@ -1,0 +1,4 @@
+node_modules/
+be.indri.streamdeck.emoncms.sdPlugin/bin/
+be.indri.streamdeck.emoncms.sdPlugin/logs/
+*.streamDeckPlugin

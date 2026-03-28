@@ -1,0 +1,48 @@
+{
+	"Name": "EmonCms",
+	"Version": "0.1.0.0",
+	"Author": "Valery De Smedt",
+	"Actions": [
+		{
+			"Name": "Feed Value",
+			"UUID": "be.indri.streamdeck.emoncms.feedvalue",
+			"Icon": "imgs/actions/feedvalue/icon",
+			"Tooltip": "Display a live feed value from EmonCms.",
+			"PropertyInspectorPath": "ui/feed-value.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/feedvalue/icon",
+					"TitleAlignment": "middle",
+					"ShowTitle": false
+				}
+			]
+		}
+	],
+	"Category": "EmonCms",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "Display live feed values from an EmonCms instance.",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 2,
+	"Software": {
+		"MinimumVersion": "6.4"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "10.15"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "20",
+		"Debug": "enabled"
+	},
+	"UUID": "be.indri.streamdeck.emoncms"
+}

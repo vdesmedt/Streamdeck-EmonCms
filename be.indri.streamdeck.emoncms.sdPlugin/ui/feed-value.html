@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head lang="en">
+    <title>Feed Value Settings</title>
+    <meta charset="utf-8" />
+    <script src="https://sdpi-components.dev/releases/v3/sdpi-components.js"></script>
+</head>
+<body>
+    <sdpi-item label="EmonCms URL">
+        <sdpi-textfield
+            setting="url"
+            placeholder="http://emoncms.org"
+            required>
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="API Key">
+        <sdpi-textfield
+            setting="apikey"
+            placeholder="Read-only API key">
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Feed ID">
+        <sdpi-textfield
+            setting="feedId"
+            placeholder="e.g. 1"
+            required>
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Icon">
+        <sdpi-select setting="icon" default-value="home">
+            <option value="home">🏠 Home</option>
+            <option value="solar">☀️ Solar</option>
+            <option value="battery">🔋 Battery</option>
+            <option value="ev">⚡ EV</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Unit">
+        <sdpi-textfield
+            setting="unit"
+            placeholder="e.g. W, kWh, °C">
+        </sdpi-textfield>
+    </sdpi-item>
+
+    <sdpi-item label="Decimals">
+        <sdpi-select setting="decimals" default-value="1">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </sdpi-select>
+    </sdpi-item>
+
+    <sdpi-item label="Refresh (s)">
+        <sdpi-textfield
+            setting="refreshInterval"
+            placeholder="60"
+            pattern="[0-9]+">
+        </sdpi-textfield>
+    </sdpi-item>
+</body>
+</html>
