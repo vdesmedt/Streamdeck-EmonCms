@@ -12,7 +12,7 @@ import streamDeck, {
 
 type AnyAction<T extends JsonObject> = DialAction<T> | KeyAction<T>;
 
-export type IconType = "home" | "solar" | "battery" | "ev";
+export type IconType = "home" | "solar" | "battery" | "ev" | "grid";
 
 export type FeedSettings = {
 	url: string;
@@ -29,15 +29,16 @@ const ICON_COLORS: Record<IconType, string> = {
 	solar:   "#FF9800",
 	battery: "#4CAF50",
 	ev:      "#9C27B0",
+	grid:    "#FFC107",
 };
 
 function iconPath(type: IconType): string {
 	switch (type) {
 		case "home":
 			return `
-				<polygon points="36,6 55,24 17,24" fill="none" stroke="#2196F3" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-				<rect x="21" y="24" width="30" height="18" fill="none" stroke="#2196F3" stroke-width="3.5" rx="1" ry="1"/>
-				<rect x="29" y="31" width="14" height="11" fill="#2196F3" rx="1" ry="1"/>`;
+				<polygon points="36,6 50,20 22,20" fill="none" stroke="#2196F3" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+				<rect x="25" y="20" width="22" height="14" fill="none" stroke="#2196F3" stroke-width="3" rx="1" ry="1"/>
+				<rect x="31" y="25" width="10" height="9" fill="#2196F3" rx="1" ry="1"/>`;
 		case "solar":
 			return `
 				<circle cx="36" cy="17" r="8" fill="#FF9800"/>
@@ -57,6 +58,16 @@ function iconPath(type: IconType): string {
 		case "ev":
 			return `
 				<path d="M41,4 L27,22 L37,22 L31,38 L45,20 L35,20 Z" fill="#9C27B0"/>`;
+		case "grid":
+			return `
+				<line x1="36" y1="7"  x2="36" y2="34" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round"/>
+				<line x1="22" y1="11" x2="50" y2="11" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round"/>
+				<line x1="18" y1="21" x2="54" y2="21" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round"/>
+				<line x1="22" y1="11" x2="36" y2="21" stroke="#FFC107" stroke-width="2"   stroke-linecap="round"/>
+				<line x1="50" y1="11" x2="36" y2="21" stroke="#FFC107" stroke-width="2"   stroke-linecap="round"/>
+				<line x1="18" y1="21" x2="26" y2="34" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round"/>
+				<line x1="54" y1="21" x2="46" y2="34" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round"/>
+				<line x1="26" y1="34" x2="46" y2="34" stroke="#FFC107" stroke-width="2.5" stroke-linecap="round"/>`;
 	}
 }
 
@@ -70,8 +81,11 @@ function formatValue(raw: string, decimals: number): string {
 	return num.toFixed(decimals);
 }
 
-function buildSvg(icon: IconType, value: string, unit: string): string {
-	const color = ICON_COLORS[icon] ?? ICON_COLORS.home;
+function buildSvg(icon: IconType, value: string, unit: string, rawNum?: number): string {
+	let color = ICON_COLORS[icon] ?? ICON_COLORS.home;
+	if (unit === "W" && icon !== "solar" && rawNum !== undefined) {
+		color = rawNum >= 0 ? "#f44336" : "#4CAF50";
+	}
 	const fontSize = value.length <= 4 ? 20 : value.length <= 6 ? 16 : 13;
 
 	const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72">
@@ -161,8 +175,9 @@ export class FeedValue extends SingletonAction<FeedSettings> {
 			const decimals = settings.decimals ?? 1;
 			const display = formatValue(raw, decimals);
 			const unit = settings.unit ?? "";
+			const rawNum = parseFloat(raw);
 
-			await act.setImage(buildSvg(icon, display, unit));
+			await act.setImage(buildSvg(icon, display, unit, isNaN(rawNum) ? undefined : rawNum));
 		} catch (err) {
 			streamDeck.logger.error(`EmonCms fetch error: ${err}`);
 			await act.setImage(buildErrorSvg(icon));
